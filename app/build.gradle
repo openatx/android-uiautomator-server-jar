@@ -35,7 +35,7 @@ apply plugin: 'com.android.application'
 
 android {
     namespace 'com.github.uiautomator2'
-    compileSdk 35
+    compileSdk 36
 
     // version code history
     // 1: original version
@@ -48,7 +48,7 @@ android {
     defaultConfig {
         applicationId "com.github.uiautomator2"
         minSdkVersion 21
-        targetSdkVersion 35
+        targetSdkVersion 36
         versionCode androidGitVersion.code()
         versionName androidGitVersion.name()
     }
