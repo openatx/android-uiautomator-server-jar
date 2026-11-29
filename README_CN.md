@@ -7,6 +7,19 @@
 
 本项目在 Android 设备上构建一个轻量的 JSON-RPC 服务器，这样我们只需要编写 PC 端脚本就能完成 UIAutomator 测试。
 
+# 下载
+
+每个 release 会用两个名字发布同一个 APK：
+
+- `u2.apk` — helper APK，使用 `compileSdk 36` / `targetSdkVersion 36`（Android 16）构建
+- `u2.jar` — 同一个 APK 的旧名字，方便仍然下载 `u2.jar` 的客户端拿到当前版本，而不是旧的 0.4.1（`targetSdkVersion 32`）
+
+```bash
+curl -L -o u2.apk https://github.com/openatx/android-uiautomator-server-jar/releases/latest/download/u2.apk
+```
+
+把 target 提到 API 36 可以让 helper 跟上当前的 Android 版本，新设备上的应用兼容性检查就不会再提示它按旧版本构建。
+
 # 如何构建
 
 ## 构建 APK

@@ -38,7 +38,19 @@ jobs:
       run: |
         rm -fr dist && mkdir -p dist
         mv app/build/outputs/apk/debug/app-debug.apk dist/u2.apk
-    
+        # Clients pinned to the old asset name keep downloading u2.jar; publish
+        # the current APK under it too so they do not fall back to 0.4.1.
+        cp dist/u2.apk dist/u2.jar
+
+    # Guard against shipping an APK built for an old API again (#26).
+    - name: Verify target sdk
+      run: |
+        APK_ANALYZER=apkanalyzer
+        command -v "$APK_ANALYZER" > /dev/null || APK_ANALYZER="$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer"
+        SDK=$("$APK_ANALYZER" manifest target-sdk dist/u2.apk)
+        echo "targetSdkVersion=$SDK"
+        test "$SDK" = "36" || { echo "unexpected targetSdkVersion: $SDK" >&2; exit 1; }
+
     - name: Publish APKs
       run: |
         gh release view ${{ github.ref_name }} > /dev/null 2>&1 || gh release create ${{ github.ref_name }} --generate-notes
