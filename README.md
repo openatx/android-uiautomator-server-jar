@@ -11,6 +11,24 @@ testers...
 This project is to build a light weight jsonrpc server in Android device, so
 that we can just write PC side script to write UIAutomator tests.
 
+# Download
+
+Every release publishes the same APK under two names:
+
+- `u2.apk` — the helper APK, built with `compileSdk 36` / `targetSdkVersion 36`
+  (Android 16)
+- `u2.jar` — the same APK under the legacy name, so existing clients that
+  download `u2.jar` get this build instead of the old 0.4.1
+  (`targetSdkVersion 32`)
+
+```bash
+curl -L -o u2.apk https://github.com/openatx/android-uiautomator-server-jar/releases/latest/download/u2.apk
+```
+
+Targeting API 36 keeps the helper in line with current Android releases, so the
+app-compatibility check on new devices does not flag it as built for an old
+version.
+
 # How to build
 
 ## Build APK
